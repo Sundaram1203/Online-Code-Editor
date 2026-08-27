@@ -252,11 +252,11 @@ git init
 git add .
 git commit -m "DevPad — browser-based JavaScript editor"
 git branch -M main
-git remote add origin https://github.com/<your-username>/devpad-online-code-editor.git
+git remote add origin https://github.com/Sundaram1203/Online-Code-Editor.git
 git push -u origin main
 ```
 
-Then in the repository: **Settings → Pages → Source: Deploy from a branch → `main` / `root` → Save**. The site appears at `https://<your-username>.github.io/devpad-online-code-editor/` within a minute. No build step and no configuration file — every path in the project is relative.
+Then in the repository: **Settings → Pages → Source: Deploy from a branch → `main` / `root` → Save**. The site appears at `https://github.com/Sundaram1203/Online-Code-Editor` within a minute. No build step and no configuration file — every path in the project is relative.
 
 ---
 
