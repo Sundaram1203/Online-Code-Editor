@@ -1,0 +1,144 @@
+/* ============================================================
+   variables.css — design tokens
+   Palette: "deep dock" — desaturated blue-black surfaces,
+   an iris accent for interactive state and a mint signal for
+   successful execution. Type: Inter (UI) + JetBrains Mono
+   (code, labels, numbers).
+   ============================================================ */
+:root {
+  /* type */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+
+  /* spacing + shape */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  /* layout */
+  --topbar-h: 48px;
+  --status-h: 26px;
+  --tabbar-h: 38px;
+  --sidebar-w: 248px;
+  --panel-h: 240px;
+
+  --editor-font-size: 14px;
+
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  --speed: 140ms;
+}
+
+/* ── Dark (default) ───────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg:            #0a0c12;
+  --surface:       #0f131c;
+  --surface-2:     #141926;
+  --elevated:      #171d2b;
+  --line:          #212838;
+  --line-soft:     #1a2030;
+
+  --text:          #dfe5f1;
+  --text-dim:      #9aa5bd;
+  --text-faint:    #6a748c;
+
+  --accent:        #7c7bff;
+  --accent-soft:   rgba(124, 123, 255, .16);
+  --accent-line:   rgba(124, 123, 255, .42);
+  --signal:        #45e0a8;
+  --signal-soft:   rgba(69, 224, 168, .14);
+  --warn:          #f5b544;
+  --warn-soft:     rgba(245, 181, 68, .13);
+  --danger:        #ff6b81;
+  --danger-soft:   rgba(255, 107, 129, .13);
+  --info:          #56cdfb;
+
+  --scroll-thumb:       #2a3245;
+  --scroll-thumb-hover: #3a4560;
+  --select-bg:  rgba(124, 123, 255, .32);
+  --select-fg:  #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
+  --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, .75);
+  --shadow-lg: 0 28px 70px -24px rgba(0, 0, 0, .85);
+  --glass: rgba(19, 24, 36, .82);
+
+  /* syntax */
+  --code-bg:       transparent;
+  --code-text:     #ccd4e6;
+  --code-keyword:  #a68bff;
+  --code-string:   #8fdc8f;
+  --code-number:   #ffab6b;
+  --code-comment:  #55607d;
+  --code-def:      #6fb2ff;
+  --code-prop:     #63d3f5;
+  --code-operator: #8bd7ea;
+  --code-tag:      #ff7d95;
+  --code-attr:     #f5b544;
+  --code-gutter:   #454f68;
+  --code-line-active: rgba(124, 123, 255, .07);
+  --code-match:    rgba(245, 181, 68, .28);
+  --code-current-match: rgba(245, 181, 68, .58);
+}
+
+/* ── Light ────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg:            #eef1f7;
+  --surface:       #ffffff;
+  --surface-2:     #f5f7fb;
+  --elevated:      #ffffff;
+  --line:          #dfe4ee;
+  --line-soft:     #e9edf4;
+
+  --text:          #1a2033;
+  --text-dim:      #5a6480;
+  --text-faint:    #8b95ad;
+
+  --accent:        #5b53e8;
+  --accent-soft:   rgba(91, 83, 232, .1);
+  --accent-line:   rgba(91, 83, 232, .35);
+  --signal:        #0f9d68;
+  --signal-soft:   rgba(15, 157, 104, .1);
+  --warn:          #b7791f;
+  --warn-soft:     rgba(183, 121, 31, .12);
+  --danger:        #d93450;
+  --danger-soft:   rgba(217, 52, 80, .1);
+  --info:          #0b78b8;
+
+  --scroll-thumb:       #c6cddb;
+  --scroll-thumb-hover: #aab4c8;
+  --select-bg: rgba(91, 83, 232, .2);
+  --select-fg: #10142a;
+
+  --shadow-sm: 0 1px 2px rgba(20, 30, 60, .08);
+  --shadow-md: 0 10px 30px -14px rgba(20, 30, 60, .28);
+  --shadow-lg: 0 28px 60px -22px rgba(20, 30, 60, .3);
+  --glass: rgba(255, 255, 255, .88);
+
+  --code-bg:       transparent;
+  --code-text:     #232a3d;
+  --code-keyword:  #7b3ff2;
+  --code-string:   #0f7a4a;
+  --code-number:   #b5540d;
+  --code-comment:  #97a0b5;
+  --code-def:      #1f5fd0;
+  --code-prop:     #0b7fa8;
+  --code-operator: #0e7490;
+  --code-tag:      #cc3355;
+  --code-attr:     #a35b09;
+  --code-gutter:   #a9b2c5;
+  --code-line-active: rgba(91, 83, 232, .06);
+  --code-match:    rgba(183, 121, 31, .25);
+  --code-current-match: rgba(183, 121, 31, .5);
+}

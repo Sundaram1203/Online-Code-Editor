@@ -1,0 +1,109 @@
+/* ============================================================
+   console.css — log rows, value trees, tables
+   ============================================================ */
+.console {
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+.console.is-empty .console__empty { display: grid; }
+.console:not(.is-empty) .console__empty { display: none; }
+
+.log-row {
+  display: grid;
+  grid-template-columns: 64px 52px minmax(0, 1fr);
+  gap: var(--sp-2);
+  padding: 4px var(--sp-3);
+  border-bottom: 1px solid var(--line-soft);
+  align-items: start;
+  animation: row-in 120ms var(--ease);
+}
+@keyframes row-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+.log-row:hover { background: var(--surface-2); }
+.log-row[hidden] { display: none; }
+
+.log-row__time { color: var(--text-faint); font-size: var(--fs-xs); padding-top: 2px; }
+.log-row__level {
+  font-size: 10px;
+  letter-spacing: .08em;
+  padding: 1px 0;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+.log-row__body { min-width: 0; white-space: pre-wrap; word-break: break-word; color: var(--code-text); }
+
+.log-row--error   { background: var(--danger-soft); }
+.log-row--error   .log-row__level, .log-row--error .log-row__body { color: var(--danger); }
+.log-row--warn    { background: var(--warn-soft); }
+.log-row--warn    .log-row__level, .log-row--warn .log-row__body { color: var(--warn); }
+.log-row--info    .log-row__level { color: var(--info); }
+.log-row--system  .log-row__body { color: var(--text-faint); }
+.log-row--result  .log-row__body { color: var(--signal); }
+
+.log-row__body > * + * { margin-left: 8px; }
+
+/* value rendering */
+.v-string  { color: var(--code-string); }
+.v-number, .v-bigint { color: var(--code-number); }
+.v-boolean, .v-null, .v-undefined { color: var(--code-keyword); }
+.v-symbol  { color: var(--code-prop); }
+.v-fn      { color: var(--code-def); font-style: italic; }
+.v-key     { color: var(--code-prop); }
+.v-punct   { color: var(--text-faint); }
+.v-ctor    { color: var(--text-dim); }
+.v-error-name { color: var(--danger); font-weight: 700; }
+.v-stack { display: block; margin-top: 4px; color: var(--text-faint); font-size: var(--fs-xs); }
+
+.v-tree { display: inline-block; vertical-align: top; }
+.v-toggle {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: inherit;
+  border-radius: 4px;
+}
+.v-toggle:hover { background: var(--accent-soft); }
+.v-caret { display: inline-block; width: 9px; color: var(--text-faint); transition: transform var(--speed) var(--ease); }
+.v-tree.is-open > .v-toggle .v-caret { transform: rotate(90deg); }
+.v-children { display: none; padding-left: 16px; border-left: 1px solid var(--line); margin-left: 4px; }
+.v-tree.is-open > .v-children { display: block; }
+.v-child { display: block; }
+
+/* console.table */
+.console-table {
+  border-collapse: collapse;
+  margin: 4px 0;
+  font-size: var(--fs-xs);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.console-table th, .console-table td {
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  text-align: left;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.console-table th { background: var(--surface-2); color: var(--text-dim); font-weight: 600; }
+.console-table td { color: var(--code-text); }
+
+/* execution summary line */
+.exec-summary {
+  display: flex; align-items: center; gap: var(--sp-2);
+  padding: 5px var(--sp-3);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+.exec-summary strong { color: var(--signal); font-weight: 600; }
+.exec-summary.is-error strong { color: var(--danger); }
+.exec-summary__rule { flex: 1; height: 1px; background: var(--line-soft); }
+
+.error-link {
+  color: var(--danger);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
